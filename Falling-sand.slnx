@@ -1,7 +1,0 @@
-<Solution>
-  <Configurations>
-    <Platform Name="x64" />
-    <Platform Name="x86" />
-  </Configurations>
-  <Project Path="Falling-sand/Falling-sand.vcxproj" Id="82a30138-abb0-498c-b171-3d1f14288c0f" />
-</Solution>

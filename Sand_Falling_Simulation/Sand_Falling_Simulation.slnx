@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Sand_Falling_Simulation/Sand_Falling_Simulation.vcxproj" Id="44f2d9ab-f3a3-4fc5-b5aa-f803f7f5d12e" />
+</Solution>

@@ -1,18 +1,16 @@
 #include <iostream>
-#include "ConsoleUtils.h"
 #include <Windows.h>
 
-constexpr char EMPTY = '0';
-constexpr char SAND = '*';
-constexpr char WATER = '~';
+#include "Test.h"
+#include "ConsoleUtils.h"
+#include "Random.h"
 
-constexpr int WIDTH = 20;
-constexpr int HEIGHT = 20;
+
 
 char map[HEIGHT][WIDTH];
 
 
-void printFrame()
+void printFrame(const char grid[HEIGHT][WIDTH])
 {
 	gotoXY(0, 0);
 
@@ -20,61 +18,126 @@ void printFrame()
 	{
 		for (int x = 0; x < WIDTH; x++)
 		{
-			std::cout << map[y][x];
+			std::cout << grid[y][x];
 		}
 		std::cout << '\n';
 	}
 	std::cout << '\n';
 }
 
-int main()
+
+void fillGrid(char grid[HEIGHT][WIDTH], char value)
 {
-
-	clearScreen();   // 只在开始时清一次
-
-
-	//initialize an empty screen
 	for (int y = 0; y < HEIGHT; y++)
 	{
 		for (int x = 0; x < WIDTH; x++)
 		{
-			map[y][x] = EMPTY;
+			grid[y][x] = value;
 		}
 	}
+}
 
-	//create a sand
+
+bool isInBounds(int x, int y)
+{
+	if (x < 0 || x >= WIDTH)
+	{
+		return false;
+	}
+	if (y < 0 || y >= HEIGHT)
+	{
+		return false;
+	}
+	return true;
+}
+
+
+bool isEmpty(const char grid[HEIGHT][WIDTH], int x, int y)
+{
+	return grid[y][x] == EMPTY;
+}
+
+
+bool canMove(const char grid[HEIGHT][WIDTH], int newX, int newY)
+{
+	return isInBounds(newX, newY) && isEmpty(grid, newX, newY);
+}
+
+
+void move(char grid[HEIGHT][WIDTH], int oldX, int oldY, int newX, int newY)
+{
+	grid[newY][newX] = grid[oldY][oldX];
+	grid[oldY][oldX] = EMPTY;
+}
+
+bool tryMove(char grid[HEIGHT][WIDTH], int oldX, int oldY, int newX, int newY)
+{
+	if (canMove(grid, newX, newY)) 
+	{
+		move(grid, oldX, oldY, newX, newY); 
+		return true;
+	}
+	return false;
+}
+
+
+
+int main()
+{
+    clearScreen(); 
+		
+	fillGrid(map, EMPTY);
+
 	map[0][10] = SAND;
-	map[0][3] = WATER;
-	map[0][16] = SAND;
-	//print this frame
-	printFrame();
 
-	//when sand reach to the screen bottom
 	bool moved = true;
+
 	while (moved)
 	{
 		moved = false;
-		//scan the whole map from the bottom
-		for (int y = HEIGHT - 2; y >= 0; y--)
+		//scan
+		for (int y = HEIGHT - 1; y >= 0; y--)
 		{
 			for (int x = 0; x < WIDTH; x++)
 			{
-				//update next frame
-				if (map[y][x] == SAND && map[y + 1][x] == EMPTY)
+				//如果有Sand
+				if (map[y][x] == SAND)
 				{
-					map[y][x] = EMPTY;
-					map[y + 1][x] = SAND;
-
-					moved = true;
+					//如果能够移动 -> moved = true
+					if (tryMove(map, x, y, x, y + 1))
+					{
+						moved = true;
+					}
 				}
+				
 			}
 		}
 
-		//print this frame
-		printFrame();
-		Sleep(100);
+		printFrame(map);
+		Sleep(500);
+
 	}
-
-
-
 }
+
+//class particle
+//{
+//private:
+//	std::string name;
+//	float density;
+//	float velocity;
+//	int color; //RGB
+//
+//public:
+//	particle();
+//
+//	std::string SetName();
+//	float SetDensity;
+//	float SetVelocity();
+//	int SetColor();
+//	void MovementLogic();
+//
+//
+//};
+
+ /*std::cout << "Sand count: " << countCharacter(map, SAND)
+		<< " (expect " << MAX_SAND << ")\n";*/
